@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informasi SNBP 2026 — PMB Politap</title>
+  <style>
+    :root {
+      --primary: #163a5f;
+      --primary-hover: #0e2842;
+      --accent-bg: #e8f1f8;
+      --accent-soft: #f0f7fc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --muted: #64748b;
+      --bg: #ffffff;
+      --surface: #f1f5f9;
+      --radius: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 10px 20px;
+    }
+
+    /* Tab Navigation */
+    .nav-scroll {
+      margin-bottom: 18px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .nav-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: center;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: max-content;
+      min-width: 100%;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--primary);
+      background: rgba(22, 58, 95, 0.06);
+    }
+
+    .tab-btn.is-active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(22, 58, 95, 0.22);
+    }
+
+    /* Panels */
+    .panel {
+      display: none;
+      animation: fadeUp 0.22s ease;
+    }
+
+    .panel.is-active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Schedule Cards */
+    .schedule-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 6px 16px -8px rgba(15, 23, 42, 0.14);
+    }
+
+    .card.highlight {
+      background: var(--accent-soft);
+      border-color: var(--border-strong);
+      border-left: 4px solid var(--primary);
+    }
+
+    .card-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .step {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent-bg);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .card.highlight .step {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .info {
+      min-width: 0;
+    }
+
+    .title {
+      margin: 0 0 3px 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .date {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .card.highlight .date {
+      color: #475569;
+    }
+
+    .date svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      color: var(--primary);
+    }
+
+    .btn-cta {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 9px;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-cta:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Iframe Box */
+    .frame-box {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .frame-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 16px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 13.5px;
+    }
+
+    .frame-bar strong {
+      font-weight: 600;
+    }
+
+    .frame-link {
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 13px;
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.14);
+      white-space: nowrap;
+      transition: background-color 0.2s ease;
+    }
+
+    .frame-link:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .frame-note {
+      padding: 9px 16px;
+      background: #fef9c3;
+      border-bottom: 1px solid #fde047;
+      color: #713f12;
+      font-size: 12.5px;
+    }
+
+    .frame-view {
+      display: block;
+      width: 100%;
+      height: 760px;
+      border: 0;
+      background: #ffffff;
+    }
+
+    /* Responsive Mobile */
+    @media (max-width: 640px) {
+      .wrap {
+        padding: 8px 6px 16px;
+      }
+
+      .tabs {
+        justify-content: flex-start;
+      }
+
+      .tab-btn {
+        font-size: 13px;
+        padding: 8px 13px;
+      }
+
+      .card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 13px 14px;
+        gap: 12px;
+      }
+
+      .btn-cta {
+        width: 100%;
+      }
+
+      .frame-view {
+        height: 600px;
+      }
+
+      .frame-bar {
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Navigasi Tab -->
+    <div class="nav-scroll">
+      <ul class="tabs" role="tablist" aria-label="Menu Informasi SNBP 2026">
+        <li><button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-tab="jadwal">Jadwal</button></li>
+        <li><button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="informasi">Informasi Umum</button></li>
+        <li><button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="kuota">Kuota Sekolah</button></li>
+        <li><button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="monitoring">Monitoring PDSS</button></li>
+        <li><button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="pengumuman">Pengumuman</button></li>
+      </ul>
+    </div>
+
+    <!-- Tab 1: Jadwal -->
+    <section id="tab-jadwal" class="panel is-active" role="tabpanel">
+      <div class="schedule-list">
+
+        <div class="card">
+          <div class="card-left">
+            <div class="step">01</div>
+            <div class="info">
+              <h3 class="title">Pengumuman Kuota Sekolah</h3>
+              <div class="date">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>29 Desember 2025</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-left">
+            <div class="step">02</div>
+            <div class="info">
+              <h3 class="title">Masa Sanggah</h3>
+              <div class="date">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>29 Desember 2025 &ndash; 15 Januari 2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-left">
+            <div class="step">03</div>
+            <div class="info">
+              <h3 class="title">Registrasi Akun SNPMB Sekolah</h3>
+              <div class="date">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>05 Januari &ndash; 26 Januari 2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-left">
+            <div class="step">04</div>
+            <div class="info">
+              <h3 class="title">Pengisian PDSS oleh Sekolah</h3>
+              <div class="date">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>05 Januari &ndash; 02 Februari 2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card highlight">
+          <div class="card-left">
+            <div class="step">05</div>
+            <div class="info">
+              <h3 class="title">Registrasi Akun SNPMB Siswa</h3>
+              <div class="date">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>12 Januari &ndash; 18 Februari 2026</span>
+              </div>
+            </div>
+          </div>
+          <a class="btn-cta" href="https://reg.snpmb.id/" target="_blank" rel="noopener noreferrer">Buat Akun &rarr;</a>
+        </div>
+
+        <div class="card highlight">
+          <div class="card-left">
+            <div class="step">06</div>
+            <div class="info">
+              <h3 class="title">Pendaftaran SNBP</h3>
+              <div class="date">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>03 &ndash; 18 Februari 2026</span>
+              </div>
+            </div>
+          </div>
+          <a class="btn-cta" href="https://portal.snpmb.id/" target="_blank" rel="noopener noreferrer">Login &rarr;</a>
+        </div>
+
+        <div class="card">
+          <div class="card-left">
+            <div class="step">07</div>
+            <div class="info">
+              <h3 class="title">Pengumuman Hasil SNBP</h3>
+              <div class="date">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>31 Maret 2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-left">
+            <div class="step">08</div>
+            <div class="info">
+              <h3 class="title">Masa Unduh Kartu Peserta SNBP</h3>
+              <div class="date">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>03 Februari &ndash; 30 April 2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Tab 2: Informasi Umum -->
+    <section id="tab-informasi" class="panel" role="tabpanel">
+      <div class="frame-box">
+        <div class="frame-bar">
+          <strong>Informasi Umum SNBP</strong>
+          <a class="frame-link" href="https://snpmb.id/snbp/informasi-umum" target="_blank" rel="noopener noreferrer">Buka tab baru &#8599;</a>
+        </div>
+        <iframe class="frame-view" data-src="https://snpmb.id/snbp/informasi-umum" title="Informasi Umum SNBP" loading="lazy"></iframe>
+      </div>
+    </section>
+
+    <!-- Tab 3: Kuota Sekolah -->
+    <section id="tab-kuota" class="panel" role="tabpanel">
+      <div class="frame-box">
+        <div class="frame-bar">
+          <strong>Kuota Sekolah</strong>
+          <a class="frame-link" href="https://snpmb.id/snbp/kuota-sekolah" target="_blank" rel="noopener noreferrer">Buka tab baru &#8599;</a>
+        </div>
+        <div class="frame-note">Catatan: Jika halaman Kuota Sekolah menampilkan 404, artinya tautan tersebut belum aktif atau berubah dari situs resmi SNPMB pusat.</div>
+        <iframe class="frame-view" data-src="https://snpmb.id/snbp/kuota-sekolah" title="Kuota Sekolah SNBP" loading="lazy"></iframe>
+      </div>
+    </section>
+
+    <!-- Tab 4: Monitoring PDSS -->
+    <section id="tab-monitoring" class="panel" role="tabpanel">
+      <div class="frame-box">
+        <div class="frame-bar">
+          <strong>Monitoring Pengisian PDSS</strong>
+          <a class="frame-link" href="https://snpmb.id/snbp/viewer-data-sekolah" target="_blank" rel="noopener noreferrer">Buka tab baru &#8599;</a>
+        </div>
+        <iframe class="frame-view" data-src="https://snpmb.id/snbp/viewer-data-sekolah" title="Monitoring PDSS" loading="lazy"></iframe>
+      </div>
+    </section>
+
+    <!-- Tab 5: Pengumuman -->
+    <section id="tab-pengumuman" class="panel" role="tabpanel">
+      <div class="frame-box">
+        <div class="frame-bar">
+          <strong>Pengumuman SNBP</strong>
+          <a class="frame-link" href="https://snpmb.id/snbp/pengumuman-snbp" target="_blank" rel="noopener noreferrer">Buka tab baru &#8599;</a>
+        </div>
+        <iframe class="frame-view" data-src="https://snpmb.id/snbp/pengumuman-snbp" title="Pengumuman SNBP" loading="lazy"></iframe>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('.tab-btn');
+      var panels = document.querySelectorAll('.panel');
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-tab');
+
+          buttons.forEach(function (b) {
+            b.classList.remove('is-active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          panels.forEach(function (p) {
+            p.classList.remove('is-active');
+          });
+
+          btn.classList.add('is-active');
+          btn.setAttribute('aria-selected', 'true');
+
+          var target = document.getElementById('tab-' + key);
+          if (target) {
+            target.classList.add('is-active');
+            var iframe = target.querySelector('iframe[data-src]');
+            if (iframe && !iframe.getAttribute('src')) {
+              iframe.setAttribute('src', iframe.getAttribute('data-src'));
+            }
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
